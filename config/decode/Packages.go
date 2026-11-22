@@ -1,5 +1,4 @@
 package decode
-import ()
 
 func SetPackageVariable(target *DPackage, parts []string, key string, value any) {
 	if len(parts) == 0 {
@@ -30,8 +29,8 @@ func ParsePackageSource(packages map[string]DPackage, parts []string, source str
 // used in Decode.go
 func EnsureSubPackage(target *DPackage, parts []string) {
 	if len(parts) == 0 {
-		return
-	}// code will break if this is removed
+		return // code will break if this is removed
+	}
 	
 	var name = parts[0]
 	var child = target.SubPackages[name]

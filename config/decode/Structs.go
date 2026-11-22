@@ -1,4 +1,7 @@
 package decode
+import (
+	"strings"
+)
 
 // decoded
 type DConfig struct {
@@ -20,3 +23,12 @@ type RawLine struct {
 	LineNumber int
 }
 
+// methods
+func (Config DConfig) Get(path string) any {
+	var Parts = strings.Split(path, ".")
+	var Return = Config.Root
+	for _, i := range Parts[:len(Parts)-1] {
+    	Return = Return.SubPackages[i]
+	}
+	return Return.Variables[Parts[len(Parts)-1]]
+}

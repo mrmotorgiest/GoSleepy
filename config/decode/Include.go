@@ -1,11 +1,11 @@
 package decode
 import (
-	"fmt"
-	"os"
 	"path/filepath"
+	"strings"
 	"regexp"
 	"sort"
-	"strings"
+	"fmt"
+	"os"
 
 	"main/config/debug/errors"
 )
@@ -13,8 +13,8 @@ import (
 var InBlock = regexp.MustCompile(`(?s)\$include\s*\{([^}]*)\}`)
 var InString = regexp.MustCompile(`"((?:\\.|[^"\\])*)"|'((?:\\.|[^'\\])*)'`)
 
-// including of raw individualy \\
-func LoadFile(path string, config *DConfig) {
+// including of raw files
+func LoadFile(path string, cindividualyonfig *DConfig) {
 	var data, err = os.ReadFile(path)
 	errors.ReceiveError(err, "LoadFile: os.ReadFile")
 
@@ -53,7 +53,7 @@ func LoadFile(path string, config *DConfig) {
 	ParseSource(cleanSource, &config.Root)
 }
 
-// inlcudes files as "path/*" \\
+// inlcudes files as "path/*" 
 func LoadIncludedPath(path string, config *DConfig) {
 	err := filepath.Walk(path, func(CurrentPath string, info os.FileInfo, err error) error {
 		if err == nil && !info.IsDir() {

@@ -3,8 +3,10 @@ An open source music software , made on golang with an emphasis on customization
 Made by MrMotorgiest in 2026.
 
 # Build instructions
-To build you just need the latest version of golang and then run ```go run .``` from the directory.
-Im not sure if the code works on windows tho.
+To build this piece of software you have to make sure you have an golang compiler and an c compiler. <br> 
+Then you can install fyne, in case you dont have it installed yet using <br> 
+``` go install fyne.io/tools/cmd/fyne@latest ```<br> 
+After that run ``` go run . ``` from the main directory for it to run.
 
 ## Hyprland
 

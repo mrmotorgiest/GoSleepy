@@ -4,10 +4,9 @@ import (
 	"strconv"
 )
 
-// main parser for values everything else is helper
+// value parser
 func ParseValue(value string) any {
 	value = strings.TrimSpace(strings.TrimSuffix(value, ";"))
-
 	parseParts := func(parts []string) []any {
 		values := make([]any, 0, len(parts))
 		for _, part := range parts {
@@ -48,7 +47,6 @@ func ParseValue(value string) any {
 
 	return value
 }
-
 
 func SplitValues(value string) []string {
 	var parts []string

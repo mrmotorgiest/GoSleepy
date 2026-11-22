@@ -3,7 +3,6 @@ import (
 	"strings"
 )
 
-// cleanup
 func StripComment(line string) string {
 	var quoted = rune(0)
 	var escaped = false

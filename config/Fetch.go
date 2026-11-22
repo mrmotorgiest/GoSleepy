@@ -1,20 +1,19 @@
 package config
 import (
-	"main/config/decode"
 	"os"
 	"path/filepath"
+
+	"main/config/decode"
+	"main/config/debug/errors"
 )
 
 func FetchConfig(path string) decode.DConfig {
 	if path == "DEFAULT" {
 		path = filepath.Join(os.Getenv("HOME"), ".config", "GoSleepy")
 	}
-
-	mainPath := filepath.Join(path, "main.gsc")
+	var mainPath = filepath.Join(path, "main.gsc")
 	_, err := os.Stat(mainPath)
-	if err != nil {
-		panic(err)
-	}
-
+	
+	RecieveError(err , "main.gsc dosent exist in path")
 	return decode.DecodeFile(mainPath)
 }
