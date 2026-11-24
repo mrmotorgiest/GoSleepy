@@ -45,3 +45,12 @@ func EnsureSubPackage(target *DPackage, parts []string) {
 func NewDPackage() DPackage {
 	return DPackage{Variables: make(map[string]any), SubPackages: make(map[string]DPackage)}
 }
+
+func NewDConfig() DConfig{
+	var config = DConfig{
+		Root:     DPackage{Variables: make(map[string]any), SubPackages: make(map[string]DPackage)},
+		Packages: make(map[string]DPackage),
+		Errors:   []string{},
+	}
+	return config
+}

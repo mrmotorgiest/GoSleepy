@@ -14,7 +14,7 @@ var InBlock = regexp.MustCompile(`(?s)\$include\s*\{([^}]*)\}`)
 var InString = regexp.MustCompile(`"((?:\\.|[^"\\])*)"|'((?:\\.|[^'\\])*)'`)
 
 // including of raw files
-func LoadFile(path string, cindividualyonfig *DConfig) {
+func LoadFile(path string, config *DConfig) {
 	var data, err = os.ReadFile(path)
 	errors.ReceiveError(err, "LoadFile: os.ReadFile")
 

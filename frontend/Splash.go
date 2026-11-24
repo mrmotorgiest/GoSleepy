@@ -1,14 +1,13 @@
 package frontend
-import (
-	"time"
 
+import (
 	"fyne.io/fyne/v2"
 	"fyne.io/fyne/v2/container"
 	"fyne.io/fyne/v2/widget"
 )
 
 // still an placeholder
-func ShowSplashScreen(app fyne.App) {
+func ShowSplashScreen(app fyne.App) fyne.Window {
 	splash := app.NewWindow("GoSleepy Splash")
 	splash.Resize(fyne.NewSize(400, 400))
 
@@ -26,7 +25,5 @@ func ShowSplashScreen(app fyne.App) {
 	splash.CenterOnScreen()
 
 	splash.Show()
-	time.AfterFunc(time.Second, func() {
-		fyne.Do(splash.Close)
-	})
+	return splash
 }

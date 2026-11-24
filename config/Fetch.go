@@ -14,6 +14,6 @@ func FetchConfig(path string) decode.DConfig {
 	var mainPath = filepath.Join(path, "main.gsc")
 	_, err := os.Stat(mainPath)
 	
-	RecieveError(err , "main.gsc dosent exist in path")
+	errors.ReceiveError(err , "main.gsc dosent exist in path")
 	return decode.DecodeFile(mainPath)
 }
