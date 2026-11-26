@@ -5,7 +5,6 @@ import (
 
 // decoded
 type DConfig struct {
-	Package  DPackage
 	Root     DPackage
 	Packages map[string]DPackage
 	Errors   []string

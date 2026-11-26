@@ -1,5 +1,4 @@
 package errors
-
 import "fmt"
 
 func ReceiveError(err error, context string) {
