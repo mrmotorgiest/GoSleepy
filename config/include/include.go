@@ -1,23 +1,23 @@
-package decode
+package include
+
 import (
-	"path/filepath"
-	"strings"
-	"regexp"
-	"sort"
 	"fmt"
 	"os"
+	"path/filepath"
+	"regexp"
+	"sort"
+	"strings"
 
+	"main/config"
 	"main/config/debug/errors"
 )
 
 var InBlock = regexp.MustCompile(`(?s)\$include\s*\{([^}]*)\}`)
 var InString = regexp.MustCompile(`"((?:\\.|[^"\\])*)"|'((?:\\.|[^'\\])*)'`)
 
-// including of raw files
-func LoadFile(path string, config *DConfig) {
-	var data, err = os.ReadFile(path)
-	errors.ReceiveError(err, "LoadFile: os.ReadFile")
-
+// loads an singular file
+func LoadFile(path string, config *config.Config) {
+	var data, _ = os.ReadFile(path)
 	var source = string(data)
 	for _, block := range InBlock.FindAllStringSubmatch(source, -1) {
 		for _, match := range InString.FindAllStringSubmatch(block[1], -1) {
@@ -29,7 +29,7 @@ func LoadFile(path string, config *DConfig) {
 			}
 
 			matches, _ := filepath.Glob(includePath)
-			sort.Strings(matches) 
+			sort.Strings(matches)
 			for _, match := range matches {
 				LoadIncludedPath(match, config)
 			}
@@ -53,8 +53,9 @@ func LoadFile(path string, config *DConfig) {
 	ParseSource(cleanSource, &config.Root)
 }
 
-// inlcudes files as "path/*" 
-func LoadIncludedPath(path string, config *DConfig) {
+// gets files from directories like "path/*"
+// and loads them one by one
+func LoadIncludedPath(path string, config *config.Config) {
 	err := filepath.Walk(path, func(CurrentPath string, info os.FileInfo, err error) error {
 		if err == nil && !info.IsDir() {
 			LoadFile(CurrentPath, config)

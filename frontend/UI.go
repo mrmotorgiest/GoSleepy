@@ -1,44 +1,57 @@
 package frontend
-import(
-	"strings"
+
+import (
+	"main/config"
 	"strconv"
-	"main/config/decode"
+	"strings"
+
 	"fyne.io/fyne/v2"
 )
 
-//currently try to make shit work before makin it good
+// currently try to make shit work before makin it good
 // tiling is currently ignored due to not having floating and fixed not made yet
-func (UIn *UIn) Setup(conf decode.DConfig) {
-    parts := strings.Split(conf.Get("setup.resolution").(string), "x")
-
-    UIn.main.width, _ = strconv.Atoi(parts[0])
-    UIn.main.height, _ = strconv.Atoi(parts[1])
-
-    UIn.main.window_mode = conf.Get("setup.window_mode").(string)
+func (ui *UIn) Setup(conf config.Config) {
+	ui.main.width = 1280
+	ui.main.height = 720
+	if resolution, ok := conf.Get("setup.resolution").(string); ok {
+		width, height, found := strings.Cut(resolution, "x")
+		if found {
+			parsedWidth, widthErr := strconv.Atoi(width)
+			parsedHeight, heightErr := strconv.Atoi(height)
+			if widthErr == nil && heightErr == nil && parsedWidth > 0 && parsedHeight > 0 {
+				ui.main.width = parsedWidth
+				ui.main.height = parsedHeight
+			}
+		}
+	}
+	ui.main.window_mode = "windowed"
+	if mode, ok := conf.Get("setup.window_mode").(string); ok && mode != "" {
+		ui.main.window_mode = mode
+	}
 }
 
 func (ui *UIn) Build(app fyne.App) {
-    window := app.NewWindow("Application")
+	window := app.NewWindow("Application")
 
-    switch ui.main.window_mode {
-    case "fullscreen":
-        window.SetFullScreen(true)
+	switch ui.main.window_mode {
+	case "fullscreen":
+		window.SetFullScreen(true)
 
-    case "windowed":
-        window.SetFullScreen(false)
-        window.Resize(fyne.NewSize(
-            float32(ui.main.width),
-            float32(ui.main.height),
-        ))
+	case "windowed":
+		window.SetFullScreen(false)
+		window.Resize(fyne.NewSize(
+			float32(ui.main.width),
+			float32(ui.main.height),
+		))
 
-    default:
-        window.SetFullScreen(false)
-        window.Resize(fyne.NewSize(1280, 720))
-    }
+	default:
+		window.SetFullScreen(false)
+		window.Resize(fyne.NewSize(1280, 720))
+	}
 
-    window.ShowAndRun()
+	window.Show()
 }
 
 func NewUi() *UIn {
-    return &UIn{}
+	return &UIn{}
 }

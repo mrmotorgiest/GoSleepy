@@ -1,10 +1,31 @@
-package decode
+package layout
+
 import (
-	"strings"
 	"strconv"
+	"strings"
 )
 
 // value parser
+func SplitAssignment(line string) (string, string, bool) {
+	quoted := rune(0)
+	for index, char := range line {
+		if quoted != 0 {
+			if char == quoted && (index == 0 || line[index-1] != '\\') {
+				quoted = 0
+			}
+			continue
+		}
+		if char == '"' || char == '\'' {
+			quoted = char
+			continue
+		}
+		if char == ':' || char == '=' {
+			return strings.TrimSpace(line[:index]), strings.TrimSpace(line[index+1:]), true
+		}
+	}
+	return "", "", false
+}
+
 func ParseValue(value string) any {
 	value = strings.TrimSpace(strings.TrimSuffix(value, ";"))
 	parseParts := func(parts []string) []any {
@@ -66,7 +87,9 @@ func SplitValues(value string) []string {
 		case '{', '[', '(':
 			depth++
 		case '}', ']', ')':
-			depth--
+			if depth > 0 {
+				depth--
+			}
 		case ',':
 			if depth == 0 {
 				parts = append(parts, strings.TrimSpace(value[start:index]))
@@ -77,27 +100,8 @@ func SplitValues(value string) []string {
 	return append(parts, strings.TrimSpace(value[start:]))
 }
 
-func SplitAssignment(line string) (string, string, bool) {
-	quoted := rune(0)
-	for index, char := range line {
-		if quoted != 0 {
-			if char == quoted && (index == 0 || line[index-1] != '\\') {
-				quoted = 0
-			}
-			continue
-		}
-		if char == '"' || char == '\'' {
-			quoted = char
-			continue
-		}
-		if char == ':' || char == '=' {
-			return strings.TrimSpace(line[:index]), strings.TrimSpace(line[index+1:]), true
-		}
-	}
-	return "", "", false
-}
-
-func ParseAssignmentValue(value, declaredType string) any {//currently only used for bools
+func ParseAssignmentValue(value, declaredType string) any {
+	value = strings.TrimSpace(value)
 	if declaredType == "bool" {
 		if value == "1" {
 			return true
