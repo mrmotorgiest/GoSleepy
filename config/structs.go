@@ -16,7 +16,7 @@ type Package struct {
 }
 
 // Gets an variable from an path like
-// ` package.variable `
+// "package.variable"
 func (Config Config) Get(path string) any {
 	var Parts = strings.Split(path, ".")
 	var Return = Config.Root

@@ -2,13 +2,10 @@ package main
 
 import (
 	"fmt"
+	"main/frontend"
 	"time"
 
 	"fyne.io/fyne/v2/app"
-
-	"main/config"
-	"main/config/debug"
-	"main/frontend"
 )
 
 func main() {
@@ -26,7 +23,7 @@ func main() {
 	splash.Close()
 
 	// splash end
-	elapsed := time.Since(loadStarted) 
+	elapsed := time.Since(loadStarted)
 	fmt.Printf("Config loaded in %s\n", elapsed)
 
 	// main window
