@@ -4,8 +4,7 @@ import (
 	"strings"
 )
 
-// layout configurations,
-// the main struct from where you run commands and get ur variables
+// main configuration type with funcitons
 type Config struct {
 	Root Package
 }
