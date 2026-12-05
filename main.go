@@ -8,7 +8,9 @@ import (
 
 func main() {
 	var a = app.New()
+
 	config := config.Config{}
 	config.Load(".")
+
 	a.Run()
 }
