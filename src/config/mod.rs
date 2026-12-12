@@ -1,13 +1,18 @@
-// main struct
+mod load;
 pub struct Config {
-    root: Package
+    pub root: Package,
+    pub rpath: String
 }
 
-struct Package {}
+pub struct Package {
+
+}
 
 impl Config {
-    //currently placeholder
-    fn get(&self , path: &str) -> (&str , &str) {
-        return ("1" , "2");
+    pub fn new(rpath: &str) -> Config {
+        Config {
+            root: Package {},
+            rpath: String::from(rpath)
+        }
     }
 }

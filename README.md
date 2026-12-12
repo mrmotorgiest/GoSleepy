@@ -1,5 +1,5 @@
 # GoSleepy
-An open source music software , made on golang with an emphasis on customization.
+An open source music software , made in rust with an emphasis on customization.
 Made by MrMotorgiest in 2026.
 
 # Build instructions
