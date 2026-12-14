@@ -5,13 +5,15 @@ pub struct Config {
 }
 
 pub struct Package {
-
+    pub variables: Vec<Box<dyn std::any::Any>>,
 }
 
 impl Config {
     pub fn new(rpath: &str) -> Config {
         Config {
-            root: Package {},
+            root: Package {
+                variables: Vec::new()
+            },
             rpath: String::from(rpath)
         }
     }
