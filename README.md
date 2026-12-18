@@ -3,10 +3,14 @@ An open source music software , made in rust with an emphasis on customization.
 Made by MrMotorgiest in 2026.
 
 # Build instructions
-To build this piece of software you have to make sure you have an golang compiler and an c compiler. <br> 
-Then you can install fyne, in case you dont have it installed yet using <br> 
-``` go install fyne.io/tools/cmd/fyne@latest ```<br> 
-After that run ``` go run . ``` from the main directory for it to run.
+
+Install Rust, then build the project from its root directory:
+
+```sh
+cargo build
+```
+
+To build and run it in one step, use `cargo run`.
 
 ## Hyprland
 
