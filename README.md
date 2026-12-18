@@ -4,13 +4,11 @@ Made by MrMotorgiest in 2026.
 
 # Build instructions
 
-Install Rust, then build the project from its root directory:
+Install latest Rust then build the project from its root directory:
 
 ```sh
-cargo build
+cargo run .
 ```
-
-To build and run it in one step, use `cargo run`.
 
 ## Hyprland
 
